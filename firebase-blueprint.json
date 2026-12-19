@@ -1,0 +1,425 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product displayed in the Matrix Tech & Merch storefront.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120,
+          "description": "Display name of the product."
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Fashion",
+            "Custom Printing",
+            "Gifts",
+            "Handmade Creations",
+            "Electronics & Tech",
+            "Home & Kitchen",
+            "Automobile & Bike Accessories"
+          ],
+          "description": "Store category classification."
+        },
+        "price": {
+          "type": "number",
+          "description": "Price in Pakistani Rupees (PKR)."
+        },
+        "imageUrl": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 280000,
+          "description": "Primary cover image path, HTTPS URL, or compressed JPEG data URL."
+        },
+        "imageUrls": {
+          "type": "array",
+          "description": "Optional list of up to 4 product images (first entry matches imageUrl)."
+        },
+        "videoUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional external short product video URL (MP4, WebM, YouTube, or Vimeo)."
+        },
+        "hasUploadedVideo": {
+          "type": "boolean",
+          "description": "True when a short uploaded MP4 video is stored in /product_videos/{productId}."
+        },
+        "darazUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "description": "Optional external Daraz product listing URL."
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 600,
+          "description": "Concise product details shown in the catalog modal."
+        },
+        "featuredTag": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "Optional single quiet label such as In Stock or New Arrival."
+        },
+        "inStock": {
+          "type": "boolean",
+          "description": "Whether the product is available for purchase."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when product was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when product was last updated."
+        }
+      },
+      "required": [
+        "title",
+        "category",
+        "price",
+        "imageUrl",
+        "darazUrl",
+        "description",
+        "featuredTag",
+        "inStock",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductVideo": {
+      "title": "ProductVideo",
+      "description": "Manifest for an uploaded short product video (up to 10 MB) stored in chunked subcollection documents, with legacy single-doc compatibility.",
+      "type": "object",
+      "properties": {
+        "productId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "videoDataUrl": {
+          "type": "string",
+          "minLength": 20,
+          "maxLength": 780000
+        },
+        "mimeType": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 60
+        },
+        "chunkCount": {
+          "type": "number"
+        },
+        "totalBytes": {
+          "type": "number"
+        },
+        "version": {
+          "type": "number"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["productId", "updatedAt"]
+    },
+    "ProductVideoChunk": {
+      "title": "ProductVideoChunk",
+      "description": "Single base64 chunk (max 550 KB) of an uploaded product video.",
+      "type": "object",
+      "properties": {
+        "index": {
+          "type": "number"
+        },
+        "data": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 550000
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["index", "data", "updatedAt"]
+    },
+    "StoreBrand": {
+      "title": "StoreBrand",
+      "description": "Global storefront branding, logo, tagline, and contact configuration.",
+      "type": "object",
+      "properties": {
+        "storeName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "tagline": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 160
+        },
+        "logoUrl": {
+          "type": "string",
+          "maxLength": 280000
+        },
+        "whatsappNumber": {
+          "type": "string",
+          "pattern": "^[0-9]{10,15}$",
+          "maxLength": 15
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["storeName", "tagline", "logoUrl", "whatsappNumber", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order record containing private shipping and payment details (admin-only read).",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "pattern": "^MTM-[A-Z0-9]{6,12}$",
+          "maxLength": 16
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 120
+        },
+        "contact": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "streetAddress": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 400
+        },
+        "cityType": {
+          "type": "string",
+          "enum": ["Karachi", "Other City"]
+        },
+        "cityName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "deliveryNotes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["COD", "Easypaisa", "JazzCash", "Bank Transfer"]
+        },
+        "transactionId": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "hasProof": {
+          "type": "boolean"
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "deliveryFee": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Pending Verification",
+            "Confirmed",
+            "Preparing",
+            "Shipped",
+            "Delivered",
+            "Cancelled"
+          ]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "customerName",
+        "contact",
+        "streetAddress",
+        "cityType",
+        "cityName",
+        "deliveryNotes",
+        "paymentMethod",
+        "transactionId",
+        "hasProof",
+        "itemsSummary",
+        "itemCount",
+        "subtotal",
+        "deliveryFee",
+        "total",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "Publicly queryable (by exact Order ID only) non-PII tracking summary.",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "pattern": "^MTM-[A-Z0-9]{6,12}$",
+          "maxLength": 16
+        },
+        "status": {
+          "type": "string",
+          "enum": [
+            "Pending Verification",
+            "Confirmed",
+            "Preparing",
+            "Shipped",
+            "Delivered",
+            "Cancelled"
+          ]
+        },
+        "cityType": {
+          "type": "string",
+          "enum": ["Karachi", "Other City"]
+        },
+        "paymentMethod": {
+          "type": "string",
+          "enum": ["COD", "Easypaisa", "JazzCash", "Bank Transfer"]
+        },
+        "itemsSummary": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 1000
+        },
+        "itemCount": {
+          "type": "number"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "deliveryFee": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderId",
+        "status",
+        "cityType",
+        "paymentMethod",
+        "itemsSummary",
+        "itemCount",
+        "subtotal",
+        "deliveryFee",
+        "total",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderProof": {
+      "title": "OrderProof",
+      "description": "Private payment screenshot proof linked to an order (admin-only read).",
+      "type": "object",
+      "properties": {
+        "orderId": {
+          "type": "string",
+          "pattern": "^MTM-[A-Z0-9]{6,12}$",
+          "maxLength": 16
+        },
+        "imageDataUrl": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 280000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["orderId", "imageDataUrl", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Explicit admin UID registry for role-based access control.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "addedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "addedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable product catalog managed exclusively by verified store admin."
+    },
+    "/product_videos/{productId}": {
+      "schema": { "$ref": "#/entities/ProductVideo" },
+      "description": "Public single-doc readable short MP4 product videos uploaded by admin; list forbidden."
+    },
+    "/store_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/StoreBrand" },
+      "description": "Public storefront branding configuration (single doc 'brand'), admin-only write."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Private customer order records containing PII. Guests may create validated pending orders; only admin may read, list, update, or delete."
+    },
+    "/order_tracking/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Non-PII order status lookup keyed by unguessable Order ID. Single-doc get allowed; list restricted to admin."
+    },
+    "/order_proofs/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderProof" },
+      "description": "Private payment screenshot proof images created atomically with an order; admin-only read/delete."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Admin role allowlist collection (immutable via client)."
+    }
+  }
+}

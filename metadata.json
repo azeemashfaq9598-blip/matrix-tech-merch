@@ -1,0 +1,6 @@
+{
+  "name": "Matrix Tech & Merch",
+  "description": "Shop electronics, gadgets, bike & car accessories, home & kitchen, and custom gifts at Matrix Tech & Merch with Cash on Delivery, Easypaisa, JazzCash & Bank Transfer across Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-obsidian: #0d0d0d;
+  --color-charcoal: #171717;
+  --color-gold: #d4af37;
+  --color-gold-hover: #c19a22;
+  --color-gold-soft: #f5ecd0;
+  --color-rose: #e91e63;
+  --color-rose-hover: #c2185b;
+  --color-ivory: #faf9f7;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-ivory);
+    color: #141414;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, .font-display {
+    text-wrap: balance;
+  }
+
+  :focus-visible {
+    outline: 2px solid #d4af37;
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.gold-shimmer-border {
+  border-color: rgba(212, 175, 55, 0.35);
+}
+
+.text-gold-metallic {
+  background: linear-gradient(135deg, #f3dc8c 0%, #d4af37 52%, #b58d1f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
